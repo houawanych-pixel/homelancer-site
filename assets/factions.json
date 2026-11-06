@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Elyza",
+    "slug": "elyza",
+    "accent": "#7fa2ff"
+  },
+  {
+    "name": "Unity",
+    "slug": "unity",
+    "accent": "#5fe4ff"
+  },
+  {
+    "name": "Solarion",
+    "slug": "solarion",
+    "accent": "#ffb84a"
+  },
+  {
+    "name": "Imperium",
+    "slug": "imperium",
+    "accent": "#ff5a6e"
+  },
+  {
+    "name": "Covenant",
+    "slug": "covenant",
+    "accent": "#c49bff"
+  },
+  {
+    "name": "Orion",
+    "slug": "orion",
+    "accent": "#4fe39a"
+  },
+  {
+    "name": "Savagers",
+    "slug": "savagers",
+    "accent": "#ff8a45"
+  },
+  {
+    "name": "Liberator",
+    "slug": "liberator",
+    "accent": "#3fe0cf"
+  },
+  {
+    "name": "Solrath",
+    "slug": "solrath",
+    "accent": "#ff3b55"
+  },
+  {
+    "name": "Gadversee",
+    "slug": "gadversee",
+    "accent": "#8fff4a"
+  },
+  {
+    "name": "Arctides",
+    "slug": "arctides",
+    "accent": "#a8e8ff"
+  },
+  {
+    "name": "Cybermorphs",
+    "slug": "cybermorphs",
+    "accent": "#ff5ce0"
+  },
+  {
+    "name": "Phenom",
+    "slug": "phenom",
+    "accent": "#b88bff"
+  },
+  {
+    "name": "Kaijurai",
+    "slug": "kaijurai",
+    "accent": "#eeff4d"
+  }
+]
