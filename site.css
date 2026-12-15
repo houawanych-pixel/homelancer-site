@@ -183,6 +183,12 @@ font:700 14px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;text-dec
 .lfac p{font-size:15px;color:#d3dceb;margin-top:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .meta span{font:600 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);padding:4px 8px}
+.abilities{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:8px}
+.abilities li{padding:14px 16px;border:1px solid var(--line);background:var(--panel);border-left:3px solid var(--c);min-width:0}
+.abilities b{display:block;font:800 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.abilities span{display:block;font:600 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.abilities small{display:block;color:#cfd8e6;font-size:14px;margin-top:6px}
+.meta .ab{color:var(--c);border-color:var(--c)}
 .note-box{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px;border:1px solid #ff5a6e55;background:linear-gradient(90deg,#2a0b12,#05070d)}
 .note-box p{color:#f1d6da;max-width:720px}
 .note-box .more{margin-top:0;flex:none}

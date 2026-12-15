@@ -86,7 +86,7 @@ def page_home():
 <div class="wrap hero-inner">
 <p class="over"><i class="dot"></i> Browser beta · free · no download</p>
 <h1 id="hero-title">HOME<span>LANCER</span></h1>
-<p class="hero-copy">A galaxy of 121 star systems. Eight great factions. Enemy fleets on every border. Fly your ship, turn it into a mech, and take your place in the war.</p>
+<p class="hero-copy">A galaxy of 121 star systems. Eight great factions. Enemy fleets on every border. Fly for a faction, earn the abilities each one guards, and take your place in the war.</p>
 <div class="hero-actions"><a class="btn btn-play btn-big" href="{GAME_URL}"><span class="tri" aria-hidden="true"></span>Play game</a>
 <a class="btn btn-ghost" href="lore.html">Explore the universe</a></div>
 <p class="hero-small">Phone or computer. On a phone, turn it sideways.</p>
@@ -120,7 +120,7 @@ def page_home():
 """
     # gameplay
     s += f"""<section class="section" aria-labelledby="h-play"><div class="wrap">
-{sec_head("04 / In the game today", "YOUR SHIP.<br><span>YOUR WAR.</span>", "Take missions, earn credits, fit new weapons and transform your ship into a mech. These are real screenshots from the browser beta.").replace('<h2>', '<h2 id="h-play">')}
+{sec_head("04 / In the game today", "YOUR SHIP.<br><span>YOUR WAR.</span>", "Take missions, earn credits and fit new weapons. Win a mech from the Cybermorphs and your ship can transform. These are real screenshots from the browser beta.").replace('<h2>', '<h2 id="h-play">')}
 <div class="shots">
 <figure>{zoom("a/play/mech_flight.webp", "Beta screenshot: a mech in flight near a station", 1280, 720, thumb="a/play/mech_flight-640.webp")}<figcaption>Transform and fly</figcaption></figure>
 <figure>{zoom("a/play/loadout.webp", "Beta screenshot: the weapons and equipment dealer", 1280, 720, thumb="a/play/loadout-640.webp")}<figcaption>Fit your ship</figcaption></figure>
@@ -191,7 +191,7 @@ def page_lore():
 <div class="cards4">
 <article class="card"><span class="num">01</span><h3>Pilot</h3><p>On foot: personal combat, ship and station interiors, infiltration, boarding and exploration.</p></article>
 <article class="card"><span class="num">02</span><h3>Mech</h3><p>Piloted machines, not worn armour. A light mech stands about three times a person's height, a standard one four, a heavy one five. Mobile suits are the worn kind.</p></article>
-<article class="card"><span class="num">03</span><h3>Ship</h3><p>Dogfights, fleet actions, gate approaches and station fights. In Homelancer your ship can turn into a mech.</p></article>
+<article class="card"><span class="num">03</span><h3>Ship</h3><p>Dogfights, fleet actions, gate approaches and station fights. Win or buy a mech and your ship can transform into it.</p></article>
 <article class="card"><span class="num">04</span><h3>Capital</h3><p>Capital ships and fortress stations are strategic assets and whole battlegrounds, with mech bays, reactors and command decks inside.</p></article>
 </div></div></section>
 """
@@ -199,11 +199,13 @@ def page_lore():
     rows = "".join(
         f'<article class="lfac" style="--c:{m["color"]}"><img src="assets/factions/{m["slug"]}.webp" width="1600" height="900" alt="{m["name"]} concept art" loading="lazy">'
         f'<div><h3>{m["name"]} <small>{m["title"]}</small></h3><p>{m["line"]}</p>'
-        f'<p class="meta"><span>Capital · {m["capital"]}</span><span>Rival · {BY[m["rival"]]["name"]}</span></p></div></article>' for m in MAJORS)
+        f'<p class="meta"><span>Capital · {m["capital"]}</span><span>Rival · {BY[m["rival"]]["name"]}</span><span class="ab">Ability · {m["ability"]}</span></p></div></article>' for m in MAJORS)
     s += f"""<section class="section" id="factions" aria-labelledby="h-lf"><div class="wrap">
 {sec_head("03 / Factions &amp; rivalries", "THE GREAT<br><span>FACTIONS.</span>", "Eight powers hold the civilised systems. Each has a rival close enough to reach.").replace('<h2>', '<h2 id="h-lf">')}
 <div class="rivals big"><ul>{"".join(f'<li style="--a:{BY[a]["color"]};--b:{BY[b]["color"]}"><span>{BY[a]["name"]}</span><i>vs</i><span>{BY[b]["name"]}</span></li>' for a, b in RIVALS)}</ul></div>
 <div class="lfacs">{rows}</div>
+<h3 class="h3">What each faction guards</h3><p class="small">New pilots start with flight, warp and a basic gun. Every other power is earned, and you keep it for good.</p>
+<ul class="abilities">{"".join(f'<li style="--c:{m["color"]}"><b>{m["ability"]}</b><span>{m["name"]}</span><small>{m["ability_line"]}</small></li>' for m in MAJORS)}<li style="--c:#e04656"><b>Mechs and transform</b><span>Cybermorphs</span><small>Nobody starts with a mech. Buy one, or win one on the Cybermorph mission.</small></li><li style="--c:#c35bff"><b>Flash</b><span>Phenom</span><small>A lightning dash forward or sideways, earned by beating the Phenom story.</small></li></ul>
 <div class="note-box"><p>Beyond them: 23 enemy factions. The fourteen older powers, among them the Solrath, the Gadversee, the Cybermorphs and the Kaijurai, hold whole regions. Nine new fleets have just claimed homes in the unknown.</p><a class="more" href="factions.html#enemies">Meet the enemy <span aria-hidden="true">→</span></a></div>
 </div></section>
 """
@@ -284,7 +286,7 @@ def page_factions():
         s += f"""<section class="faction{' alt' if i % 2 else ''}" id="{m['slug']}" style="--c:{m['color']}" aria-labelledby="h-{m['slug']}"><div class="wrap">
 <div class="f-top"><div class="f-art">{zoom(f"assets/factions/{m['slug']}.webp", f"{m['name']} concept art", 1600, 900)}</div>
 <div class="f-txt"><p class="over">{i + 1:02d} / {m['title']}</p><h2 id="h-{m['slug']}">{m['name'].upper()}</h2><p class="f-line">{m['line']}</p>
-<dl class="facts"><div><dt>Capital</dt><dd>{m['capital']} · {m['world']}</dd></div><div><dt>Also holds</dt><dd>{others}</dd></div><div><dt>Rival</dt><dd><a href="#{r['slug']}">{r['name']}</a></dd></div></dl></div></div>
+<dl class="facts"><div><dt>Capital</dt><dd>{m['capital']} · {m['world']}</dd></div><div><dt>Also holds</dt><dd>{others}</dd></div><div><dt>Rival</dt><dd><a href="#{r['slug']}">{r['name']}</a></dd></div><div><dt>Ability</dt><dd><b>{m['ability']}</b>. {m['ability_line']}</dd></div></dl></div></div>
 {cast_row(m['slug'])}
 <div class="fleet"><p class="over">The {m['name']} fleet</p><figure class="fleet-sheet">{zoom(f"assets/fleets/{m['fleet'] if 'fleet' in m else m['slug']}.webp", f"The {m['name']} fleet: capital ship, cruiser, destroyer, resupply ship, troop transport, frigate, escort, scout and bomber", 1600, 900, thumb=f"assets/fleets/{m['slug']}-720.webp")}</figure></div>
 </div></section>
